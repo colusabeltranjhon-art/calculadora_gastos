@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Administration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>PayAdmin <span class="gold-text">Pro</span></h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Dashboard</a></li>
+                    <li><a href="#">Transactions</a></li>
+                    <li><a href="#">Invoices</a></li>
+                    <li><a href="#">Customers</a></li>
+                    <li><a href="#">System Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header>
+                <h1> Calculadora de gastos </h1>
+
+                <label for="language">Language:</label>
+
+                <select name="language" id="language">
+                    
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                </select>
+
+                <div class="user-profile">
+                    <span>Conoce tus gastos </span>
+                
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="cards">
+                <div class="card">
+                    <h3>Total Processed</h3>
+                    <span> Gastos promedio 1 mes </span>
+                    <p class="gold-text">$45,230.00</p>
+                </div>
+                <div class="card">
+                    <h3>Pending Payments</h3>
+                    <span> Gastos promedio 2 mes </span>
+                    <p class="blue-text">$3,100.00</p>
+                </div>
+                <div class="card">
+                    <h3>Success Rate</h3>
+                    <span> Gastos promedio 3 mes </span>
+                    <p class="gold-text">98.5%</p>
+                </div>
+                <div class="card">
+                    <h3>Transactions</h3>
+                    <span> Gastos promedio 4 mes </span>
+                    <p class="red-text">1.5%</p>
+                </div>
+            </section>
+
+            <!-- Transactions Table -->
+            <section class="recent-transactions">
+                <h2>Recent Transactions</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction </th>
+                            <th>TypeName</th>
+                            <th>Date</th>
+                            <th>Status 1</th>
+                            <th>Status 2</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tr # 1</td>
+                            <td>Tr # mercado</td>
+                            <td>Tr # tr</td>
+                            <td><span class="status completed">Gasto</span></td>
+                            <td><span class="status completed">Ahorro</span></td>
+                            <td>$1,500.00</td>
+                        </tr>
+                        <tr>
+                            <td>Tr # 2</td>
+                            <td>Tr # Trasporte</td>
+                            <td>Tr # 6</td>
+                            <td><span class="status pending">Gasto </span></td>
+                            <td><span class="status pending">Ahorro</span></td>
+                            <td>$450.00</td>
+                        </tr>
+                        <tr>
+                            <td>Tr # 3</td>
+                            <td>Tr # otros gastos</td>
+                            <td>2026-07-29</td>
+                            <td><span class="status completed">Gasto</span></td>
+                            <td><span class="status completed">Ahorro</span></td>
+                            <td>$2,100.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
