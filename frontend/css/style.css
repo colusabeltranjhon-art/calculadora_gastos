@@ -7,7 +7,7 @@
 }
 
 body {
-    background-color: #0d0d0f; /* Deep Black/Grey */
+    background-color: #0d0d0f;
     color: #ffffff;
 }
 
@@ -16,20 +16,19 @@ body {
     min-height: 100vh;
 }
 
-/* Color Classes */
-.gold-text {
-    color: #d4af37; /* Metallic Gold */
-}
-.blue-text {
-    color: #4db8ff; /* Vibrant Blue */
-}
+/* Color Utilities */
+.gold-text { color: #d4af37; }
+.blue-text { color: #4db8ff; }
+.red-text { color: #ff5555; white-space: nowrap; }
 
-/* Sidebar Styling */
+/* ==========================================
+   2. SIDEBAR STYLING
+========================================== */
 .sidebar {
     width: 250px;
     background-color: #16161a;
     padding: 20px;
-    border-right: 2px solid #d4af37; /* Gold accent border */
+    border-right: 2px solid #d4af37;
 }
 
 .logo h2 {
@@ -57,13 +56,16 @@ nav ul li a {
     transition: all 0.3s ease;
 }
 
-nav ul li a:hover, nav ul li a.active {
-    background-color: #004b99; /* Deep Blue background on hover/active */
+nav ul li a:hover, 
+nav ul li a.active {
+    background-color: #990054;
     color: #ffffff;
     box-shadow: 0 0 10px rgba(77, 184, 255, 0.3);
 }
 
-/* Main Content Styling */
+/* ==========================================
+   3. MAIN CONTENT AREA & HEADER
+========================================== */
 .main-content {
     flex-grow: 1;
     padding: 30px;
@@ -72,22 +74,63 @@ nav ul li a:hover, nav ul li a.active {
 
 header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 40px;
-    border-bottom: 1px solid #2a2a30;
-    padding-bottom: 20px;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 25px;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+.header-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.language-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.language-container label {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+#language {
+    width: 70px;
+    height: 24px;
+    margin: 0;
+    padding: 0 3px;
+    box-sizing: border-box;
+    font-size: 12px;
 }
 
 .user-profile {
-    background-color: #16161a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 10px 20px;
+    border: 1px solid #4db8ff;
     border-radius: 20px;
-    border: 1px solid #4db8ff; /* Blue border */
     font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
-/* Summary Cards */
+/* ==========================================
+   4. SUMMARY CARDS
+========================================== */
 .cards {
     display: flex;
     gap: 25px;
@@ -97,15 +140,15 @@ header {
 .card {
     flex: 1;
     background-color: #16161a;
-    padding: 25px;
-    border-radius: 12px;
-    border-top: 4px solid #d4af37; /* Gold accent */
+    padding: 15px;
+    border-radius: 8px;
+    border-top: 4px solid #d4af37;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
 .card h3 {
-    font-size: 15px;
+    font-size: 18px;
     color: #a0a0a5;
     margin-bottom: 15px;
     text-transform: uppercase;
@@ -113,7 +156,7 @@ header {
 }
 
 .card p {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: bold;
 }
 
@@ -170,4 +213,524 @@ tr:hover {
     background-color: rgba(77, 184, 255, 0.15);
     color: #4db8ff; /* Blue status */
     border: 1px solid rgba(77, 184, 255, 0.3);
+}
+
+
+
+/* ==========================================
+   5. CALCULADORA DE GASTOS
+   Todos los estilos están encapsulados
+   dentro de .calculadora-gastos
+========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.calculadora-gastos {
+    --calc-ink: #17231f;
+    --calc-muted: #718078;
+    --calc-paper: #f4f6f2;
+    --calc-surface: #ffffff;
+    --calc-line: #e3e9e3;
+    --calc-green: #16865b;
+    --calc-green-soft: #e8f5ee;
+    --calc-red: #c45151;
+    --calc-red-soft: #fff0ef;
+    --calc-gold: #b17a28;
+    --calc-shadow: 0 12px 34px rgba(29, 52, 39, .06);
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    margin-top: 20px;
+
+    background-color: #16161a;
+    color: #ffffff;
+    border: 1px solid #2a2a30;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .4);
+
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* El box-sizing solo afecta a los elementos del módulo */
+
+.calculadora-gastos *,
+.calculadora-gastos *::before,
+.calculadora-gastos *::after {
+    box-sizing: border-box;
+}
+
+/* TÍTULOS */
+
+.calculadora-gastos .calculator-title {
+    margin: 0 0 25px;
+    padding-bottom: 12px;
+
+    color: #ffffff;
+    border-bottom: 2px solid #d4af37;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+.calculadora-gastos h5 {
+    margin: 0 0 10px;
+    color: #4db8ff;
+    font-size: 18px;
+    font-weight: 700;
+}
+.calculadora-gastos h6 {
+    margin: 0 0 8px;
+    color: #a0a0a5;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+.calculadora-gastos p {
+    margin-top: 0;
+}
+/* PANELES */
+.calculadora-gastos .panel {
+    min-width: 0;
+    padding: 26px;
+    margin-bottom: 22px;
+
+    background: rgb(51, 58, 56);
+    border: 1px solid #2a2a30;
+    border-radius: 14px;
+    box-shadow: var(--calc-shadow);
+}
+
+.calculadora-gastos .salary-section,
+.calculadora-gastos .summary-section,
+.calculadora-gastos .categories-section,
+.calculadora-gastos .result-section {
+    margin-bottom: 25px;
+}
+/* ENCABEZADOS DE SECCIÓN */
+.calculadora-gastos .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.calculadora-gastos .eyebrow {
+    margin-bottom: 8px;
+    color: #4db8ff;
+
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.calculadora-gastos .step-number {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    color: #d4af37;
+    background: rgba(212, 175, 55, .15);
+    border: 1px solid rgba(212, 175, 55, .3);
+    border-radius: 50%;
+
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.calculadora-gastos .subtitle {
+    margin-bottom: 0;
+    color: #a0a0a5;
+    line-height: 1.55;
+}
+
+.calculadora-gastos .small {
+    font-size: .85rem;
+}
+
+.calculadora-gastos .section-title {
+    margin-bottom: 15px;
+}
+/* ETIQUETAS E INPUTS */
+.calculadora-gastos label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #a0a0a5;
+    font-size: .86rem;
+    font-weight: 600;
+}
+
+.calculadora-gastos select,
+.calculadora-gastos input[type="number"],
+.calculadora-gastos input[type="text"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    color: #ffffff;
+    background: #0d0d0f;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: .9rem;
+    outline: none;
+
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.calculadora-gastos select:focus,
+.calculadora-gastos input:focus {
+    border-color: #4db8ff;
+    box-shadow: 0 0 0 3px rgba(77, 184, 255, .15);
+}
+/* RESUMEN SALARIAL */
+.calculadora-gastos .salary-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-top: 23px;
+    padding: 18px;
+
+    background: #0d0d0f;
+    border-left: 4px solid #4db8ff;
+    border-radius: 10px;
+}
+
+.calculadora-gastos .salary-summary > div {
+    display: grid;
+    gap: 6px;
+    min-width: 150px;
+}
+
+.calculadora-gastos .metric-label {
+    color: #a0a0a5;
+    font-size: .78rem;
+}
+
+.calculadora-gastos .salary-summary strong {
+    color: #d4af37;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.12rem;
+    overflow-wrap: anywhere;
+}
+
+.calculadora-gastos .helper {
+    margin: 12px 0 0;
+    color: #a0a0a5;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+/* RESUMEN MENSUAL */
+.calculadora-gastos .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.calculadora-gastos .summary-card {
+    display: grid;
+    gap: 9px;
+    min-width: 0;
+    padding: 20px;
+
+    background: #0d0d0f;
+    border: 1px solid #2a2a30;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.calculadora-gastos .summary-card strong,
+.calculadora-gastos .summary-card p {
+    margin-bottom: 0;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.05rem, 2vw, 1.55rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.calculadora-gastos .summary-card.positive {
+    background: rgba(22, 134, 91, .12);
+    border-color: rgba(22, 134, 91, .35);
+}
+
+.calculadora-gastos .summary-card.positive strong {
+    color: #4dbb8a;
+}
+/* CATEGORÍAS */
+.calculadora-gastos .categories-grid,
+.calculadora-gastos .categories-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.calculadora-gastos .category-card {
+    min-width: 0;
+    padding: 17px;
+
+    background: #0d0d0f;
+    border: 1px solid #2a2a30;
+    border-radius: 12px;
+}
+
+.calculadora-gastos .category-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.calculadora-gastos .category-code {
+    color: #4db8ff;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.calculadora-gastos .category-name {
+    margin: 3px 0 0;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.calculadora-gastos .range {
+    margin-top: 5px;
+    margin-bottom: 0;
+    color: #a0a0a5;
+    font-size: .75rem;
+}
+
+.calculadora-gastos .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.calculadora-gastos .fields label {
+    font-size: .75rem;
+}
+
+.calculadora-gastos .category-feedback {
+    margin: 12px 0 0;
+    color: #a0a0a5;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+/* ESTADOS: AHORRO Y GASTO */
+.calculadora-gastos .status {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    padding: 6px 10px;
+
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.calculadora-gastos .status.neutral {
+    color: #a0a0a5;
+    background: #29292e;
+}
+
+.calculadora-gastos .status.ahorro {
+    color: #4dbb8a;
+    background: rgba(22, 134, 91, .15);
+    border: 1px solid rgba(22, 134, 91, .3);
+}
+
+.calculadora-gastos .status.gasto {
+    color: #e87979;
+    background: rgba(196, 81, 81, .15);
+    border: 1px solid rgba(196, 81, 81, .3);
+}
+
+.calculadora-gastos .category-feedback.ahorro {
+    color: #4dbb8a;
+}
+
+.calculadora-gastos .category-feedback.gasto {
+    color: #e87979;
+}
+/* RESULTADO FINAL */
+.calculadora-gastos .final-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 0;
+}
+
+.calculadora-gastos .final-panel h5 {
+    color: #ffffff;
+}
+
+.calculadora-gastos #final-message {
+    margin-bottom: 0;
+    color: #a0a0a5;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+/* BOTONES */
+.calculadora-gastos .button {
+    display: inline-block;
+    padding: 12px 16px;
+
+    color: #ffffff;
+    background: #009914;
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+.calculadora-gastos .button:hover {
+    background: #176b45;
+    box-shadow: 0 0 12px rgba(23, 107, 69, .4);
+}
+
+.calculadora-gastos .button-secondary {
+    color: #ffffff;
+    background: #004b99;
+}
+/* TABLAS, SI SE UTILIZAN DENTRO DEL MÓDULO */
+.calculadora-gastos table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+
+    background: #16161a;
+    border-radius: 12px;
+}
+
+.calculadora-gastos th,
+.calculadora-gastos td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #2a2a30;
+}
+
+.calculadora-gastos th {
+    color: #4db8ff;
+    background: #1d1d22;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.calculadora-gastos tr:hover {
+    background: #25252b;
+}
+/* ==========================================
+   6. RESPONSIVE
+========================================== */
+@media (max-width: 900px) {
+
+    .calculadora-gastos .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .calculadora-gastos {
+        padding: 16px;
+    }
+
+    .calculadora-gastos .panel {
+        padding: 18px;
+    }
+
+    .calculadora-gastos .categories-grid,
+    .calculadora-gastos .categories-list {
+        grid-template-columns: 1fr;
+    }
+
+    .calculadora-gastos .salary-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calculadora-gastos .final-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calculadora-gastos .result-actions {
+        width: 100%;
+    }
+
+    .calculadora-gastos .button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .calculadora-gastos .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculadora-gastos .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .calculadora-gastos .category-top {
+        flex-direction: column;
+    }
+
+}
+/* ==========================================
+   7. RESPONSIVE DESIGN MEDIA QUERIES
+========================================== */
+@media (max-width: 900px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .categories-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #d4af37;
+    }
+    header {
+        padding: 10px 15px;
+        gap: 15px;}
+    .cards {flex-direction: column;}
+}
+
+@media (max-width: 480px) {.summary-grid {grid-template-columns: 1fr;}
+    header { flex-wrap: wrap; }
 }

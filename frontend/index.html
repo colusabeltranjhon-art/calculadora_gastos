@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Administration</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer=""></script>
 </head>
 <body>
     <div class="admin-container">
@@ -16,81 +17,99 @@
             </div>
             <nav>
                 <ul>
-                    <li><a href="#" class="active">Dashboard</a></li>
-                    <li><a href="#">Transactions</a></li>
-                    <li><a href="#">Invoices</a></li>
-                    <li><a href="#">Customers</a></li>
-                    <li><a href="#">System Settings</a></li>
+                    <li><a href="#" class="active">2026 sueldos</a></li>
+                    <li><a href="#">Transactions </a></li>
+                    <li><a href="#">Calculadora de gastos</a></li>
+
                 </ul>
             </nav>
         </aside>
 
         <!-- Main Content Area -->
         <main class="main-content">
+
             <header>
-                <h1> Calculadora de gastos </h1>
-
-                <label for="language">Language:</label>
-
-                <select name="language" id="language">
-                    
-                    <option value="en">English</option>
-                    <option value="es">Español</option>
-                </select>
-
-                <div class="user-profile">
-                    <span>Conoce tus gastos </span>
-                
+                <!-- Sección 1: Título -->
+                <div class="header-title">
+                    <h1>Calculadora de Gastos</h1>
                 </div>
-            </header>
+                <!-- Sección 2: Selector de idioma -->
+                <div class="language-container">
+                    <label for="language">Language:</label>
 
+                    <select name="language" id="language">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                    </select>
+                </div>
+                <!-- Sección 3: Perfil de usuario -->
+                <div class="user-profile">
+                    <span>Conoce tus gastos</span>
+                </div>
+
+            </header>            
             <!-- Summary Cards -->
             <section class="cards">
                 <div class="card">
-                    <h3>Total Año Ejemplo 1</h3>
-                    <span> Salario minimo</span>
-                    <p class="gold-text">$21,010.86</p>
+                    <h3>Total
+                        <br>
+                         Año Ejemplo 1
+                        </h3>
+                    <span> Salario Minimo  ( $ 2.000.000 )</span>
+
+                    <p class="gold-text">$ 21,010.86</p>
                 </div>
                 <div class="card">
-                    <h3>Total Año Ejemplo 2</h3>
-                    <span> Salario ( 3 millones )  </span>
-                    <p class="blue-text">$36,000.00</p>
+                    <h3>Total 
+                        <br>
+                        Año Ejemplo 2
+                    </h3>
+                    <span> Salario ( $ 3 Millones )  </span>
+                    <p class="blue-text">$ 36,000.00</p>
                 </div>
                 <div class="card">
-                    <h3>Total Año Ejemplo 3</h3>
-                    <span> Salario ( 4 millones ) </span>
-                    <p class="gold-text">$48.000.00</p>
+                    <h3>Total
+                        <br> 
+                        Año Ejemplo 3
+                    </h3>
+                    <span> Salario ( $ 4 Millones ) </span>
+                    <p class="gold-text">$ 48,000.00</p>
                 </div>
                 <div class="card">
-                    <h3>Transactions</h3>
+                    <h3>Transactiones</h3>
                     <span> Gastos promedio por cada mes </span>
-                    <p class="red-text"> AÑO 1: 95.2 %</p>
-                    <p class="red-text"> AÑO 2: 79.0 %</p>
-                    <p class="red-text"> AÑO 3: 90.2  %</p>
+                    <p class="red-text"> AÑO 1 : 95.2 %</p>
+                    <p >_</p>
+                    <p class="red-text"> AÑO 2 : 79.0 %</p>
+                    <p >_</p>
+                    <p class="red-text"> AÑO 3 : 90.2 %</p>
 
                 </div>
             </section>
-
-            <!-- Transactions Table -->
+                <!-- Transactions Table -->                
             <section class="recent-transactions">
+
                 <h2>Recent Transactions</h2>
+                <!-- tablas de transacciones  -->
                 <table>
                     <thead>
                         <tr>
                             <th>Transaction </th>
-                            <th>TypeName</th>
+                            <th>Type_Name</th>
                             <th> Porcentaje de Gasto </th>
                             <th>Status 1</th>
                             <th>Status 2</th>
-                            <th>Amount</th>
+                            <th> Valor anual (12 meses)</th>
                         </tr>
                     </thead>
-                    <tbody>
+
+                    <tbody id="transaction-vista" class="transaction-ejmplo-1" >
+
                         <tr>
                             <td>Tr # 1</td>
-                            <td>Tr # mercado</td>
-                            <td>$ 450.000
-                                $ 600.000
+                            <td>Tr # Mercado</td>
+                            <td>ENTRE $ 450.000  o <br />
+                                      $ 600.000 
                             </td>
                             <td><span class="status completed">Gasto</span></td>
                             <td><span class="status completed">Ahorro</span></td>
@@ -99,7 +118,7 @@
                         <tr>
                             <td>Tr # 2</td>
                             <td>Tr # Trasporte</td>
-                            <td>$ 200.000
+                            <td>ENTRE $ 200.000  o <br />
                                 $ 300.000
                             </td>
                             <td><span class="status pending">Gasto </span></td>
@@ -108,8 +127,8 @@
                         </tr>
                         <tr>
                             <td>Tr # 3</td>
-                            <td>Tr # otros gastos</td>
-                            <td>$ 1.530.000
+                            <td>Tr # Otros Gastos</td>
+                            <td>ENTRE $ 1.530.000  o <br />
                                 $ 2.420.000
                             </td>
                             <td><span class="status completed">Gasto</span></td>
@@ -118,8 +137,119 @@
                         </tr>
                     </tbody>
                 </table>
+            </section>  
+                <!-- tablas de transacciones  -->
+            <section class="calculadora-gastos">
+                <!-- TÍTULO PRINCIPAL DEL MÓDULO -->
+                <h4 class="calculator-title">Calculadora de Gastos Mensuales</h4>
+                <!-- 01. ESCENARIO SALARIAL -->
+                <section class="panel salary-panel" aria-labelledby="salary-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PUNTO DE PARTIDA</p>
+                            <h5 id="salary-title">Escenario salarial</h5>
+                        </div>
+                        <span class="step-number">01</span>
+                    </div>
+
+                    <label for="salary-select">Selecciona tu salario mensual</label>
+
+                    <select id="salary-select">
+                        <option value="">Cargando salarios...</option>
+                    </select>
+
+                    <div class="salary-summary">
+                        <div>
+                            <span class="metric-label">Salario seleccionado</span>
+                            <strong id="salary-value">$ 0</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">Gasto anual de referencia</span>
+                            <strong id="annual-percent">0%</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">Valor anual estimado</span>
+                            <strong id="annual-value">$ 0</strong>
+                        </div>
+                    </div>
+
+                    <p class="helper">
+                        El porcentaje anual es un escenario de referencia de la base de datos;
+                        no representa todavía tus gastos reales acumulados.
+                    </p>
+
+                </section>
+                <!-- RESUMEN MENSUAL -->
+                <section class="panel summary-section" aria-label="Resumen mensual">
+
+                    <h5 class="section-title">Resumen de tus gastos</h5>
+
+                    <div class="summary-grid">
+
+                        <article class="summary-card">
+                            <span class="metric-label">Total presupuestado</span>
+                            <strong id="total-budget">$ 0</strong>
+                        </article>
+                        <article class="summary-card">
+                            <span class="metric-label">Total de gastos reales</span>
+                            <strong id="total-spent">$ 0</strong>
+                        </article>
+                        <article class="summary-card positive">
+                            <span class="metric-label">Dinero disponible</span>
+                            <strong id="available-money">$ 0</strong>
+                        </article>
+                        <article class="summary-card">
+                            <span class="metric-label">Porcentaje del sueldo gastado</span>
+                            <strong id="spent-percent">0.0%</strong>
+                        </article>
+                    </div>
+
+                </section>
+                <!-- 02. CONTROL DE GASTOS POR CATEGORÍA -->
+                <section class="panel categories-section" aria-labelledby="categories-title">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CONTROL POR CATEGORÍA</p>
+                            <h5 id="categories-title">Mis gastos del mes</h5>
+                            <p class="subtitle small">
+                                Ingresa el presupuesto que asignas y el valor que realmente gastaste.
+                            </p>
+                        </div>
+
+                        <span class="step-number">02</span>
+                    </div>
+                    <!-- JavaScript insertará aquí las tarjetas de las 10 categorías -->
+                    <div id="categories-list" class="categories-grid">
+                        <!-- Categorías generadas dinámicamente con JavaScript -->
+                    </div>
+                </section>
+                <!-- RESULTADO FINAL -->
+                <section class="panel final-panel">
+
+                    <div>
+                        <p class="eyebrow">RESULTADO DEL MES</p>
+
+                        <h5 id="result-title">Resumen de tu presupuesto</h5>
+
+                        <p id="final-message" class="subtitle">
+                            Después de registrar tus gastos, aquí podrás consultar
+                            el dinero disponible de tu salario.
+                        </p>
+                    </div>
+
+                    <div class="result-actions">
+                        <button
+                            id="reset-button"
+                            class="button button-secondary"
+                            type="button">
+                            Restablecer valores
+                        </button>
+                    </div>
+
+                </section>
             </section>
         </main>
-    </div>
+    </div>    
 </body>
 </html>
